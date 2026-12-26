@@ -7,19 +7,23 @@ characters = [
     'A', 'B', 'C', 'D', 'E', 'F'
 ]
 
-F = random.choice(characters)
-L = random.choice(characters)
+while True:
+    F = random.choice(characters)
+    L = random.choice(characters)
 
-print(F+L)
-ans = hex(int(F+L, 16))
-# print(ans)
+    print(F+L)
+    ans = hex(int(F+L, 16))
+    # print(ans)
 
-user = str(input("Binary: "))
+    user = input("Binary: ")
 
-input = hex(int(user, 2))
+    user = hex(int(user, 2))
 
-if ans == input:
-    print("correct!")
+    if ans == user:
+        print("correct!")
+    else:
+        break
+        
 
 
 
