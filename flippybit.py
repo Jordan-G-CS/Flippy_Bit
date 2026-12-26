@@ -1,28 +1,58 @@
 # code for flippy bit game
 
 import random
+import time
 
 characters = [
     '0', '1', '2', '3', '4', '5', '6', '7', '8', '9',
     'A', 'B', 'C', 'D', 'E', 'F'
 ]
 
-while True:
-    F = random.choice(characters)
-    L = random.choice(characters)
+print("Flippy bit game")
 
-    print(F+L)
-    ans = hex(int(F+L, 16))
-    # print(ans)
+inp = input("Do you wish to play? (y/n): ")
+play = False
 
-    user = input("Binary: ")
+if inp == "y": 
+    play = True
 
-    user = hex(int(user, 2))
+while play:
 
-    if ans == user:
-        print("correct!")
-    else:
-        break
+    t = False
+
+    while True:
+        t = False
+
+        F = random.choice(characters)
+        L = random.choice(characters)
+
+        print(F+L)
+        ans = hex(int(F+L, 16))
+
+        start = time.time()
+        user = input("Binary: ")
+        end = time.time()
+
+        total = end-start
+
+        user = hex(int(user, 2))
+
+        if ans != user:
+            break
+        if total > 8:
+            print("took tooo long!")
+            t = True
+            break
+
+    if not t:
+        print("wrong!")
+
+    inp = input("Do you wish to play again? (y/n): ")
+    play = False
+
+    if inp == "y": 
+        play = True
+    
         
 
 
