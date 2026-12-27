@@ -30,12 +30,9 @@ Clone the repository:
 
 ```bash
 git clone https://github.com/Jordan-G-CS/Flippy_Bit.git
-cd Diabetes_Predictor
+cd Flippy_Bit
 ```
 
 
 ## Contributors
-
-- Kene Olusanya
-- Andrew Bacigalupi
 - Jordan Gasaatura
