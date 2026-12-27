@@ -12,6 +12,7 @@ class Flippy_Bit:
             'A', 'B', 'C', 'D', 'E', 'F'
         ]
         self.p = False
+        self.t = False
         self.time_limit = 8
 
     def play(self):
@@ -19,33 +20,18 @@ class Flippy_Bit:
 
         while self.p:
 
-            t = False
+            self.t = False
 
             while True:
-                t = False
 
-                F = random.choice(self.characters)
-                L = random.choice(self.characters)
+                ans, user, total = self.game_loop()
 
-                print(F+L)
-                ans = hex(int(F+L, 16))
+                end_game = self.ending_checks(ans, user, total)
 
-                start = time.time()
-                user = input("Binary: ")
-                end = time.time()
-
-                total = end-start
-
-                user = hex(int(user, 2))
-
-                if ans != user:
-                    break
-                if total > self.time_limit:
-                    print("took tooo long!")
-                    t = True
+                if end_game:
                     break
 
-            if not t:
+            if not self.t:
                 print("wrong!")
 
             inp = input("Do you wish to play again? (y/n): ")
@@ -54,91 +40,36 @@ class Flippy_Bit:
                 self.p = False
 
 
+    def game_loop(self):
+        F = random.choice(self.characters)
+        L = random.choice(self.characters)
 
-        
+        print(F+L)
+        ans = hex(int(F+L, 16))
+
+        start = time.time()
+        user = input("Binary: ")
+        end = time.time()
+
+        total = end-start
+
+        user = hex(int(user, 2))
+
+        return ans, user, total
 
 
-
-
-
-
-# print("Flippy bit game")
-
-# inp = input("Do you wish to play? (y/n): ")
-# play = False
-
-# if inp == "y": 
-#     play = True
-
-# while play:
-
-#     t = False
-
-#     while True:
-#         t = False
-
-#         F = random.choice(characters)
-#         L = random.choice(characters)
-
-#         print(F+L)
-#         ans = hex(int(F+L, 16))
-
-#         start = time.time()
-#         user = input("Binary: ")
-#         end = time.time()
-
-#         total = end-start
-
-#         user = hex(int(user, 2))
-
-#         if ans != user:
-#             break
-#         if total > 8:
-#             print("took tooo long!")
-#             t = True
-#             break
-
-#     if not t:
-#         print("wrong!")
-
-#     inp = input("Do you wish to play again? (y/n): ")
-#     play = False
-
-#     if inp == "y": 
-#         play = True
-    
-        
+    def ending_checks(self, ans, user, total):
+        if ans != user:
+            return True
+        elif total > self.time_limit:
+            print("took tooo long!")
+            self.t = True
+            return True
+        else:
+            return False
 
 
 
 
-
-
-
-
-
-
-# x = '00000101'
-# print(hex(int(x, 2)))
-
-# input = hex(int(x, 2))
-
-
-
-# print(hex(int("05", 16)))
-
-# ans = hex(int("05", 16))
-
-# if input == ans:
-# 	print("worked")
-
-
-
-# y = 0x5
-
-# print(hex(y))
-
-# if hex(int(x, 2)) == hex(y):
-# 	print("worked")
 
 
