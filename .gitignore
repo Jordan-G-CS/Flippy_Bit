@@ -1,3 +1,6 @@
 # macOS Finder files
 .DS_Store
 ._.DS_Store
+
+# pycache is getting annoying
+__pycache__/
