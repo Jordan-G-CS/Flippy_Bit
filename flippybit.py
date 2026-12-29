@@ -14,6 +14,12 @@ class Flippy_Bit:
         self.p = False
         self.t = False
         self.time_limit = 8
+        self.count = 0
+
+        file = open('high_score.txt', 'r')
+        content = file.read()
+        self.high_score = int(content) if content else 0
+        file.close()
 
     def play(self):
         self.p = True
@@ -30,6 +36,8 @@ class Flippy_Bit:
 
                 if end_game:
                     break
+                else:
+                    self.count += 1
 
             if not self.t:
                 print("wrong!")
@@ -38,6 +46,8 @@ class Flippy_Bit:
 
             if inp != "y": 
                 self.p = False
+                self.score_logic()
+
 
 
     def game_loop(self):
@@ -68,6 +78,15 @@ class Flippy_Bit:
         else:
             return False
 
+    def score_logic(self):
+        print(f"Your score was: {self.count}")
+        if self.count > self.high_score:
+            self.high_score = self.count
+
+            with open("high_score.txt", "w") as f:
+                f.write(str(self.high_score))
+
+        print(f"Your high score was: {self.high_score}")
 
 
 
